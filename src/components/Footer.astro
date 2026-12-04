@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer>
+  <span>© {year} {site.name} · {site.artName}</span>
+  <a href={site.instagram}>Instagram @la.alice.sbagliata</a>
+</footer>
+
+<style>
+  footer {
+    background: var(--accent);
+    color: var(--paper);
+    padding: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 16px;
+  }
+  footer a { color: var(--paper); }
+</style>

@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site.js';
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/articoli', label: 'Articoli' },
+  { href: '/chi-sono', label: 'Chi sono' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/contatti', label: 'Contatti' },
+];
+const path = Astro.url.pathname;
+---
+<header>
+  <a class="brand" href="/">
+    <span class="name">{site.name}</span>
+    <span class="art">{site.artName}</span>
+  </a>
+  <nav>
+    {links.map((l) => (
+      <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  header {
+    background: var(--accent);
+    color: var(--paper);
+    padding: 20px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand { color: var(--paper); text-decoration: none; display: block; }
+  .name { display: block; font-family: var(--font-title); font-size: 26px; font-weight: 600; line-height: 1.2; }
+  .art { display: block; font-size: 15px; font-style: italic; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
+  nav a { color: var(--paper); text-decoration: none; padding: 10px 0; }
+  nav a[aria-current='page'] { border-bottom: 2px solid var(--paper); }
+</style>

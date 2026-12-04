@@ -1,0 +1,33 @@
+---
+const { title, category, excerpt, meta, href, instagram, color } = Astro.props;
+---
+<article>
+  <div class="cover" style={`background:${color}`}>Foto di copertina</div>
+  <div class="body">
+    <span class="tag">{category}</span>
+    <h3><a href={href}>{title}</a></h3>
+    <p>{excerpt}</p>
+    <p class="meta">{meta}</p>
+    {instagram && <a class="ig" href={instagram}>Vedi il post su Instagram</a>}
+  </div>
+</article>
+
+<style>
+  article {
+    background: var(--parchment);
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(74, 46, 16, 0.16);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .cover { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .tag { align-self: flex-start; background: var(--rose); padding: 2px 12px; border-radius: 999px; font-size: 14px; }
+  h3 { margin: 0; font-size: 24px; line-height: 1.25; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  p { margin: 0; font-size: 16px; }
+  .meta { font-size: 14px; }
+  .ig { margin-top: auto; font-size: 16px; font-weight: 600; }
+</style>

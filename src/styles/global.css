@@ -1,0 +1,45 @@
+:root {
+  --accent: #9C5A0B;
+  --paper: #FBF6EA;
+  --parchment: #F4E8CC;
+  --ink: #4A2E10;
+  --rose: #E8A9A4;
+  --link: #2F5F96;
+  --font-title: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Source Serif 4 Variable', Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.65 var(--font-body);
+}
+h1, h2, h3 { font-family: var(--font-title); font-weight: 600; line-height: 1.15; }
+a { color: var(--link); }
+a:hover { color: #1F4570; }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--paper);
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.btn:hover { color: var(--paper); filter: brightness(1.1); }
+.btn.outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: 11px 26px; }
+.btn.outline:hover { color: var(--ink); }
+
+.tape {
+  position: absolute;
+  width: 112px;
+  height: 30px;
+  background: repeating-linear-gradient(45deg, #E8A9A4 0, #E8A9A4 10px, #EDBBB6 10px, #EDBBB6 20px);
+}
