@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site.js';
+
+const topics = [
+  { title: 'Classici', text: '[Una riga su cosa scrive in questa categoria.]' },
+  { title: 'Musica', text: '[Una riga su cosa scrive in questa categoria.]' },
+  { title: 'Arte', text: '[Una riga su cosa scrive in questa categoria.]' },
+];
+const experiences = [
+  { year: '[Anno]', text: '[Percorso di studi o esperienza]' },
+  { year: '[Anno]', text: '[Percorso di studi o esperienza]' },
+  { year: '[Anno]', text: '[Percorso di studi o esperienza]' },
+];
+---
+<Layout title="Chi sono – La Alice Sbagliata">
+  <section class="wrap hero">
+    <figure>
+      <div class="tape" style="top:-14px;left:32px;transform:rotate(-6deg);z-index:1"></div>
+      <div class="photo">[Foto di {site.name}]</div>
+    </figure>
+    <div>
+      <p class="label">Chi sono</p>
+      <h1>{site.name}</h1>
+      <p class="art">meglio nota come {site.artName}</p>
+      <p class="lead">Cerco emozioni nei classici, nella musica, nell’arte.</p>
+      <p class="bio">[Qui la presentazione: chi è, di cosa scrive e perché, in poche righe.]</p>
+      <div class="actions">
+        <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>
+        <a class="btn outline" href={site.instagram}>Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2>Di cosa scrivo</h2>
+    <div class="topics">
+      {topics.map((t) => (
+        <div class="topic"><h3>{t.title}</h3><p>{t.text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2>Formazione ed esperienze</h2>
+    <div class="exp">
+      {experiences.map((e) => (
+        <div class="row"><span class="year">{e.year}</span><span>{e.text}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap inner">
+      <div>
+        <h2>Contatti</h2>
+        <p>Per collaborazioni e proposte: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 40px; }
+  figure { position: relative; margin: 0; transform: rotate(-1.5deg); }
+  .photo { height: 460px; display: flex; align-items: center; justify-content: center; font-size: 15px; background: #D9B77E; border: 14px solid var(--parchment); box-shadow: 0 12px 28px rgba(74, 46, 16, 0.22); }
+  h1 { margin: 0 0 8px; font-size: clamp(34px, 9vw, 48px); }
+  .art { margin: 0 0 20px; font-style: italic; }
+  .lead { margin: 0 0 20px; font-family: var(--font-title); font-size: 24px; line-height: 1.4; }
+  .bio { margin: 0 0 28px; }
+
+  .block { padding-top: 32px; padding-bottom: 40px; }
+  .block h2 { margin: 0 0 24px; font-size: 32px; }
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .topic { background: var(--parchment); padding: 24px; border-radius: 4px; box-shadow: 0 8px 20px rgba(74, 46, 16, 0.16); }
+  .topic h3 { margin: 0 0 8px; font-size: 24px; }
+  .topic p { margin: 0; font-size: 16px; }
+  .exp { max-width: 760px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid #D9B77E; }
+  .year { min-width: 110px; font-weight: 600; }
+
+  .contact { background: var(--parchment); padding: 48px 0; margin-top: 24px; }
+  .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .inner h2 { margin: 0 0 6px; font-size: 28px; }
+  .inner p { margin: 0; }
+</style>

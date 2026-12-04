@@ -7,7 +7,7 @@ const links = [
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/contatti', label: 'Contatti' },
 ];
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header>
   <a class="brand" href="/">
@@ -16,7 +16,7 @@ const path = Astro.url.pathname;
   </a>
   <nav>
     {links.map((l) => (
-      <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+      <a href={l.href} aria-current={(l.href === '/' ? path === '/' : path.startsWith(l.href)) ? 'page' : undefined}>{l.label}</a>
     ))}
   </nav>
 </header>
