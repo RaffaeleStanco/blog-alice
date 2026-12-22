@@ -1,0 +1,48 @@
+@AGENTS.md
+
+# La Alice Sbagliata
+
+## Progetto
+
+- Blog/portfolio giornalistico di Francesca Stanco, nota come "La Alice Sbagliata".
+- Sito statico in Astro. Il CMS sarà Sanity, nella cartella `studio/` (prevista, non ancora creata).
+- Chi scrive gli articoli non è tecnica: ogni contenuto deve essere gestibile dal pannello Sanity.
+- Chi sviluppa sta anche imparando: a ogni modifica spiega in poche righe cosa hai cambiato e perché.
+
+## Comandi
+
+- `npm run dev`: sito in locale su http://localhost:4321 (se lo avvii tu, in background: vedi `AGENTS.md`).
+- `npm run build`: da lanciare sempre prima di dire che un lavoro è finito.
+- `cd studio`, poi `npm run dev`: pannello Sanity su http://localhost:3333 (quando `studio/` esisterà).
+
+## Struttura
+
+- `src/pages/`: `index`, `chi-sono`, `portfolio`, `contatti`, `articoli/index` (elenco articoli).
+- `src/pages/articoli/[slug].astro`: pagina dinamica, ne genera una per ogni articolo con `getStaticPaths()`.
+- `src/components/`: `Header`, `Footer`, `ArticleCard`.
+- `src/layouts/Layout.astro`: struttura comune a tutte le pagine; importa i font e `global.css`.
+- `src/data/`: dati temporanei, da sostituire con Sanity.
+  - `articles.js`: articoli di esempio, con il corpo a blocchi (`p`, `h2`, `quote`, `gallery`, `video`).
+  - `site.js`: nome, nome d'arte, Instagram, email.
+  - Altri dati provvisori sono scritti dentro `chi-sono.astro` e `portfolio.astro`.
+- `src/styles/global.css`: variabili CSS, stili di base e classi condivise (`.wrap`, `.page`, `.btn`, `.label`, `.actions`, `.tape`).
+- Gli stili dei componenti e delle pagine stanno nel blocco `<style>` di ogni file `.astro`.
+
+## Design (da non cambiare senza chiedere)
+
+- Colori, usa sempre le variabili:
+  - `--accent` #9C5A0B (ocra), `--paper` #FBF6EA (carta, sfondo), `--parchment` #F4E8CC (pergamena, card)
+  - `--ink` #4A2E10 (caffè, testo), `--rose` #E8A9A4 (rosa, etichette), `--link` #2F5F96 (link)
+- Font (pacchetti `@fontsource-variable`): Fraunces per i titoli (`--font-title`), Source Serif 4 per il testo (`--font-body`).
+- Stile "carta antica": card color pergamena e nastro washi (`.tape`, dentro un elemento con `position: relative`). Nel portfolio resta sobrio, senza card né nastro.
+- Mobile-first, layout fluido (griglie `auto-fit`, `flex-wrap`, `clamp()`), contrasto alto.
+- Elementi cliccabili di almeno 44px.
+- Testi del sito in italiano. I segnaposto tra parentesi quadre non vanno mai sostituiti con dati inventati.
+
+## Regole
+
+- Niente immagini di personaggi Disney (copyright): solo illustrazioni originali o di pubblico dominio.
+- Non committare file `.env` né chiavi.
+- Commit piccoli e chiari.
+- Chiedi conferma prima di `git push` o di eliminare file.
+- Non modificare `studio/` o il modello dei contenuti senza avvisare.
