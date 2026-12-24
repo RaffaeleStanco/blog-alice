@@ -5,7 +5,7 @@
 ## Progetto
 
 - Blog/portfolio giornalistico di Francesca Stanco, nota come "La Alice Sbagliata".
-- Sito statico in Astro. Il CMS sarà Sanity, nella cartella `studio/` (prevista, non ancora creata).
+- Sito statico in Astro. Il CMS è Sanity, nella cartella `studio/`, creata con il template `clean` (`projectId` e `dataset` sono in `studio/sanity.config.ts`). Il sito non è ancora collegato: usa i dati in `src/data/`.
 - Chi scrive gli articoli non è tecnica: ogni contenuto deve essere gestibile dal pannello Sanity.
 - Chi sviluppa sta anche imparando: a ogni modifica spiega in poche righe cosa hai cambiato e perché.
 
@@ -13,7 +13,7 @@
 
 - `npm run dev`: sito in locale su http://localhost:4321 (se lo avvii tu, in background: vedi `AGENTS.md`).
 - `npm run build`: da lanciare sempre prima di dire che un lavoro è finito.
-- `cd studio`, poi `npm run dev`: pannello Sanity su http://localhost:3333 (quando `studio/` esisterà).
+- `cd studio`, poi `npm run dev`: pannello Sanity su http://localhost:3333.
 
 ## Struttura
 
@@ -25,6 +25,9 @@
   - `articles.js`: articoli di esempio, con il corpo a blocchi (`p`, `h2`, `quote`, `gallery`, `video`).
   - `site.js`: nome, nome d'arte, Instagram, email.
   - Altri dati provvisori sono scritti dentro `chi-sono.astro` e `portfolio.astro`.
+- `studio/schemaTypes/`: modello dei contenuti di Sanity, registrato in `index.ts`.
+  - `article.ts`: il documento `article` (Articolo).
+  - `blocks.ts`: blocchi `gallery`, `video`, `quote` e campi comuni delle foto.
 - `src/styles/global.css`: variabili CSS, stili di base e classi condivise (`.wrap`, `.page`, `.btn`, `.label`, `.actions`, `.tape`).
 - Gli stili dei componenti e delle pagine stanno nel blocco `<style>` di ogni file `.astro`.
 
