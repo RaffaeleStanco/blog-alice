@@ -80,6 +80,8 @@
 - Stile "carta antica": card color pergamena e nastro washi (`.tape`, dentro un elemento con `position: relative`). Nel portfolio resta sobrio, senza card né nastro.
 - Mobile-first, layout fluido (griglie `auto-fit`, `flex-wrap`, `clamp()`), contrasto alto.
 - Elementi cliccabili di almeno 44px.
+- Intestazione: sotto i 768px è una riga sola con menu hamburger (`Header.astro`); da 768px in su le voci sono in riga. La soglia è scritta sia nel CSS sia nello script: cambiarle insieme. Senza JavaScript le voci restano in vista. Una nuova voce va in `links`; controllare che stiano ancora su una riga.
+- Nessuno scorrimento orizzontale a 320px: nelle griglie usare `minmax(min(300px, 100%), 1fr)`.
 - Testi del sito in italiano. Non inventare dati per riempire i campi vuoti e non usare segnaposto tra parentesi quadre.
 
 ## Regole

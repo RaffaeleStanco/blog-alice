@@ -51,7 +51,7 @@ const latest = (await getArticles()).slice(0, 3);
 </Layout>
 
 <style>
-  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 48px; }
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 48px; }
   .hero > div:only-child { max-width: 760px; }
   .label { margin: 0 0 16px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4E08; }
   h1 { margin: 0 0 20px; font-size: clamp(34px, 9vw, 52px); line-height: 1.1; }
@@ -67,7 +67,7 @@ const latest = (await getArticles()).slice(0, 3);
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
   .head h2 { margin: 0; font-size: 34px; }
   .head a { font-weight: 600; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; }
 
   .portfolio { background: var(--parchment); padding: 56px 0; }
   .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }

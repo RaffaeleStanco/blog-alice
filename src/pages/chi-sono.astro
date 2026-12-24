@@ -84,7 +84,7 @@ const about = await getAboutPage();
 </Layout>
 
 <style>
-  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 40px; }
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 40px; }
   .hero > div:only-child { max-width: 760px; }
   figure { position: relative; margin: 0; transform: rotate(-1.5deg); }
   .photo { width: 100%; object-fit: cover; height: 460px; border: 14px solid var(--parchment); box-shadow: 0 12px 28px rgba(74, 46, 16, 0.22); }

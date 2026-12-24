@@ -12,16 +12,53 @@ const links = [
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header>
+  <button type="button" class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <span class="bars" aria-hidden="true"></span>
+  </button>
   <a class="brand" href="/">
     <span class="name">{site.fullName}</span>
     <span class="art">{site.artName}</span>
   </a>
-  <nav>
+  <nav id="menu">
     {links.map((l) => (
       <a href={l.href} aria-current={(l.href === '/' ? path === '/' : path.startsWith(l.href)) ? 'page' : undefined}>{l.label}</a>
     ))}
   </nav>
 </header>
+
+{/* is:inline: parte subito, così su telefono il menu non lampeggia aperto.
+    Senza JavaScript la classe "js" non c'è e le voci restano in vista. */}
+<script is:inline>
+  (() => {
+    const header = document.currentScript.previousElementSibling;
+    const button = header.querySelector('.toggle');
+    const menu = header.querySelector('nav');
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open) => button.setAttribute('aria-expanded', String(open));
+
+    header.classList.add('js');
+    button.addEventListener('click', () => setOpen(!isOpen()));
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+    // Tocco fuori dal pannello ("pointerdown" funziona anche su iPhone)
+    document.addEventListener('pointerdown', (event) => {
+      if (!menu.contains(event.target) && !button.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      setOpen(false);
+      button.focus();
+    });
+    // Se con la tastiera si esce dall'intestazione, il pannello non resta aperto sopra la pagina
+    header.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+    });
+    // Tornando indietro con il browser, o allargando la finestra, il menu riparte chiuso
+    window.addEventListener('pageshow', () => setOpen(false));
+    window.matchMedia('(min-width: 768px)').addEventListener('change', () => setOpen(false));
+  })();
+</script>
 
 <style>
   header {
@@ -40,4 +77,47 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
   nav a { color: var(--paper); text-decoration: none; padding: 10px 0; }
   nav a[aria-current='page'] { border-bottom: 2px solid var(--paper); }
+  .toggle { display: none; }
+
+  /* Telefoni e tablet stretti: una riga sola, con il menu a comparsa.
+     Vale solo con JavaScript (classe "js"). */
+  @media (max-width: 767.98px) {
+    header.js { position: relative; z-index: 10; flex-wrap: nowrap; justify-content: flex-start; gap: 12px; padding: 12px 16px; }
+    .js .toggle { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 4px; color: var(--paper); cursor: pointer; }
+    .toggle:focus-visible, .js a:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+    /* Le tre righe dell'icona, che diventano una X */
+    .bars, .bars::before, .bars::after { display: block; width: 24px; height: 2px; background: currentColor; transition: transform 0.18s ease; }
+    .bars { position: relative; }
+    .bars::before, .bars::after { content: ''; position: absolute; left: 0; }
+    .bars::before { transform: translateY(-7px); }
+    .bars::after { transform: translateY(7px); }
+    .toggle[aria-expanded='true'] .bars { background: transparent; }
+    .toggle[aria-expanded='true'] .bars::before { transform: rotate(45deg); }
+    .toggle[aria-expanded='true'] .bars::after { transform: rotate(-45deg); }
+
+    /* Un nome lungo va a capo invece di uscire dallo schermo */
+    .js .brand { min-width: 0; overflow-wrap: anywhere; }
+    .js .name { font-size: 22px; }
+    .js .art { font-size: 14px; }
+
+    .js nav {
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; flex-wrap: nowrap; gap: 4px;
+      padding: 8px 16px 16px;
+      max-height: calc(100vh - 80px); overflow-y: auto;
+      background: var(--accent);
+      border-top: 1px solid rgba(251, 246, 234, 0.35);
+      box-shadow: 0 12px 24px rgba(74, 46, 16, 0.25);
+      visibility: hidden; opacity: 0; transform: translateY(-6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    }
+    .toggle[aria-expanded='true'] ~ nav { visibility: visible; opacity: 1; transform: none; }
+    .js nav a { display: flex; flex: none; align-items: center; min-height: 48px; padding: 0 12px; border-radius: 4px; font-size: 18px; }
+    .js nav a[aria-current='page'] { border-bottom: 0; background: var(--paper); color: var(--ink); font-weight: 600; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bars, .bars::before, .bars::after, .js nav { transition: none !important; }
+  }
 </style>
