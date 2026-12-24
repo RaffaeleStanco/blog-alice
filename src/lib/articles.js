@@ -33,9 +33,16 @@ export function formatDate(isoDate) {
 
 export async function getArticles() {
   const articles = await sanityClient.fetch(ARTICLES_QUERY);
-  return articles.map(({ plainText, ...article }) => ({
-    ...article,
-    href: `/articoli/${article.slug}`,
-    meta: `${formatDate(article.publishedAt)} · ${readingMinutes(plainText)} min di lettura`,
-  }));
+  return articles
+    // Un articolo senza titolo non si mostra
+    .filter((article) => article.title?.trim())
+    .map(({ plainText, ...article }) => ({
+      ...article,
+      category: article.category?.trim() || null,
+      excerpt: article.excerpt?.trim() || undefined,
+      href: `/articoli/${article.slug}`,
+      meta: [article.publishedAt && formatDate(article.publishedAt), `${readingMinutes(plainText)} min di lettura`]
+        .filter(Boolean)
+        .join(' · '),
+    }));
 }

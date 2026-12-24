@@ -45,7 +45,7 @@ const components = {
 >
   <article class="wrap page">
     <a class="back" href="/articoli">← Tutti gli articoli</a>
-    <p class="cat"><span class="tag">{article.category}</span></p>
+    {article.category && <p class="cat"><span class="tag">{article.category}</span></p>}
     <h1>{article.title}</h1>
     <p class="meta">{article.meta}</p>
 
@@ -93,6 +93,7 @@ const components = {
   .back { font-size: 16px; }
   .cat { margin: 28px 0 12px; }
   .tag { background: var(--rose); padding: 2px 12px; border-radius: 999px; font-size: 14px; }
+  .back + h1 { margin-top: 28px; }
   h1 { margin: 0 0 14px; font-size: clamp(32px, 8.5vw, 46px); line-height: 1.15; }
   .meta { margin: 0 0 32px; font-size: 15px; }
 

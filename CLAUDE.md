@@ -49,8 +49,10 @@
 
 ### Testi modificabili dal pannello
 
-- Se un campo è vuoto, il sito usa il testo di riserva scritto in `src/lib/content.js`.
-- Per un nuovo campo: aggiungerlo allo schema, poi a `content.js` con il suo testo di riserva, poi alla pagina.
+- **Mai segnaposto sul sito.** Quello che non è compilato non si vede: sparisce insieme al suo riquadro, pulsante o titolo di sezione.
+- Solo le frasi vere hanno un testo di riserva in `src/lib/content.js`: nome, nome d'arte, frase e introduzione della home, frase di "Chi sono", introduzione del Portfolio. Citazione, email, Instagram, foto, CV ed elenchi non ne hanno.
+- Voci senza il contenuto principale non compaiono: titolo (articolo, lavoro, argomento), descrizione (esperienza).
+- Per un nuovo campo: aggiungerlo allo schema, poi a `content.js`, poi alla pagina, gestendo il caso vuoto.
 - Restano fissi nel codice: voci del menu, titoli delle sezioni e le altre frasi di raccordo delle pagine.
 
 ## Pubblicazione
@@ -78,7 +80,7 @@
 - Stile "carta antica": card color pergamena e nastro washi (`.tape`, dentro un elemento con `position: relative`). Nel portfolio resta sobrio, senza card né nastro.
 - Mobile-first, layout fluido (griglie `auto-fit`, `flex-wrap`, `clamp()`), contrasto alto.
 - Elementi cliccabili di almeno 44px.
-- Testi del sito in italiano. I segnaposto tra parentesi quadre non vanno mai sostituiti con dati inventati.
+- Testi del sito in italiano. Non inventare dati per riempire i campi vuoti e non usare segnaposto tra parentesi quadre.
 
 ## Regole
 

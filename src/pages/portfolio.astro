@@ -12,20 +12,28 @@ const portfolio = await getPortfolioPage();
     <p class="intro">{portfolio.intro}</p>
     {portfolio.cvUrl && <a class="btn" href={portfolio.cvUrl}>Scarica il CV (PDF)</a>}
 
-    <div class="list">
-      {portfolio.works.map((w) => (
-        <div class="row">
-          <div>
-            <span class="type">{w.type}</span>
-            {w.url ? <a class="title" href={w.url}>{w.title}</a> : <span class="title">{w.title}</span>}
+    {portfolio.works.length > 0 ? (
+      <div class="list">
+        {portfolio.works.map((w) => (
+          <div class="row">
+            <div>
+              {w.type && <span class="type">{w.type}</span>}
+              {w.url ? <a class="title" href={w.url}>{w.title}</a> : <span class="title">{w.title}</span>}
+            </div>
+            {w.details && <span class="meta">{w.details}</span>}
           </div>
-          <span class="meta">{w.outlet} · {w.date}</span>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    ) : (
+      <p class="empty">I lavori sono in arrivo: torna a trovarci presto.</p>
+    )}
 
-    <h2>Collaborazioni</h2>
-    <p class="intro">Disponibile per collaborazioni editoriali e nuovi progetti: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    {site.email && (
+      <>
+        <h2>Collaborazioni</h2>
+        <p class="intro">Disponibile per collaborazioni editoriali e nuovi progetti: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </>
+    )}
   </section>
 </Layout>
 
@@ -34,6 +42,7 @@ const portfolio = await getPortfolioPage();
   h1 { margin: 0 0 16px; font-size: clamp(34px, 9vw, 48px); }
   .intro { margin: 0 0 28px; max-width: 640px; }
   .list { margin: 48px 0 56px; border-top: 1px solid #D9B77E; }
+  .empty { margin: 48px 0 56px; }
   .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 22px 0; border-bottom: 1px solid #D9B77E; }
   .type { display: block; font-size: 14px; color: #8A4E08; }
   .title { font-family: var(--font-title); font-size: 24px; font-weight: 600; color: var(--ink); }

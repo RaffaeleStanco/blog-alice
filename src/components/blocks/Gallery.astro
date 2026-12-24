@@ -4,6 +4,7 @@ import SanityImage from '../SanityImage.astro';
 const { node } = Astro.props;
 const photos = (node.photos ?? []).filter((photo) => photo.asset);
 ---
+{photos.length > 0 && (
 <div class="gallery">
   {photos.map((photo) => (
     <figure>
@@ -19,6 +20,7 @@ const photos = (node.photos ?? []).filter((photo) => photo.asset);
     </figure>
   ))}
 </div>
+)}
 
 <style>
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 44px; }

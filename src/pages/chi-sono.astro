@@ -9,9 +9,9 @@ const about = await getAboutPage();
 ---
 <Layout title="Chi sono" description={`Chi è ${site.fullName}, meglio nota come ${site.artName}. ${about.highlight}`}>
   <section class="wrap hero">
-    <figure>
-      <div class="tape" style="top:-14px;left:32px;transform:rotate(-6deg);z-index:1"></div>
-      {about.photo ? (
+    {about.photo && (
+      <figure>
+        <div class="tape" style="top:-14px;left:32px;transform:rotate(-6deg);z-index:1"></div>
         <SanityImage
           class="photo"
           src={about.photo}
@@ -21,58 +21,73 @@ const about = await getAboutPage();
           sizes="(min-width: 720px) 500px, 100vw"
           loading="eager"
         />
-      ) : (
-        <div class="photo">[Foto di {site.fullName}]</div>
-      )}
-    </figure>
+      </figure>
+    )}
     <div>
       <p class="label">Chi sono</p>
       <h1>{site.fullName}</h1>
       <p class="art">meglio nota come {site.artName}</p>
       <p class="lead">{about.highlight}</p>
-      <div class="bio">
-        {about.bio ? <PortableText value={about.bio} /> : <p>{about.bioPlaceholder}</p>}
+      {about.bio && (
+        <div class="bio">
+          <PortableText value={about.bio} />
+        </div>
+      )}
+      {(site.email || site.instagramUrl) && (
+        <div class="actions">
+          {site.email && <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>}
+          {site.instagramUrl && <a class="btn outline" href={site.instagramUrl}>Instagram</a>}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {about.topics.length > 0 && (
+    <section class="wrap block">
+      <h2>Di cosa scrivo</h2>
+      <div class="topics">
+        {about.topics.map((t) => (
+          <div class="topic">
+            <h3>{t.title}</h3>
+            {t.text && <p>{t.text}</p>}
+          </div>
+        ))}
       </div>
-      <div class="actions">
+    </section>
+  )}
+
+  {about.experiences.length > 0 && (
+    <section class="wrap block">
+      <h2>Formazione ed esperienze</h2>
+      <div class="exp">
+        {about.experiences.map((e) => (
+          <div class="row">
+            {e.year && <span class="year">{e.year}</span>}
+            <span>{e.text}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {site.email && (
+    <section class="contact">
+      <div class="wrap inner">
+        <div>
+          <h2>Contatti</h2>
+          <p>Per collaborazioni e proposte: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
         <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>
-        <a class="btn outline" href={site.instagramUrl}>Instagram</a>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap block">
-    <h2>Di cosa scrivo</h2>
-    <div class="topics">
-      {about.topics.map((t) => (
-        <div class="topic"><h3>{t.title}</h3><p>{t.text}</p></div>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap block">
-    <h2>Formazione ed esperienze</h2>
-    <div class="exp">
-      {about.experiences.map((e) => (
-        <div class="row"><span class="year">{e.year}</span><span>{e.text}</span></div>
-      ))}
-    </div>
-  </section>
-
-  <section class="contact">
-    <div class="wrap inner">
-      <div>
-        <h2>Contatti</h2>
-        <p>Per collaborazioni e proposte: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-      </div>
-      <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>
-    </div>
-  </section>
+    </section>
+  )}
 </Layout>
 
 <style>
   .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 40px; }
+  .hero > div:only-child { max-width: 760px; }
   figure { position: relative; margin: 0; transform: rotate(-1.5deg); }
-  .photo { width: 100%; object-fit: cover; height: 460px; display: flex; align-items: center; justify-content: center; font-size: 15px; background: #D9B77E; border: 14px solid var(--parchment); box-shadow: 0 12px 28px rgba(74, 46, 16, 0.22); }
+  .photo { width: 100%; object-fit: cover; height: 460px; border: 14px solid var(--parchment); box-shadow: 0 12px 28px rgba(74, 46, 16, 0.22); }
   h1 { margin: 0 0 8px; font-size: clamp(34px, 9vw, 48px); }
   .art { margin: 0 0 20px; font-style: italic; }
   .lead { margin: 0 0 20px; font-family: var(--font-title); font-size: 24px; line-height: 1.4; }
@@ -85,6 +100,7 @@ const about = await getAboutPage();
   .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
   .topic { background: var(--parchment); padding: 24px; border-radius: 4px; box-shadow: 0 8px 20px rgba(74, 46, 16, 0.16); }
   .topic h3 { margin: 0 0 8px; font-size: 24px; }
+  .topic h3:last-child { margin-bottom: 0; }
   .topic p { margin: 0; font-size: 16px; }
   .exp { max-width: 760px; }
   .row { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid #D9B77E; }

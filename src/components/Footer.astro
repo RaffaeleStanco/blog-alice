@@ -6,7 +6,7 @@ const year = new Date().getFullYear();
 ---
 <footer>
   <span>© {year} {site.fullName} · {site.artName}</span>
-  <a href={site.instagramUrl}>{site.instagramLabel}</a>
+  {site.instagramUrl && <a href={site.instagramUrl}>{site.instagramLabel}</a>}
 </footer>
 
 <style>

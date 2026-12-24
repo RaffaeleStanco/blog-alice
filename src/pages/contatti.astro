@@ -9,10 +9,12 @@ const site = await getSiteSettings();
     <p class="label">Contatti</p>
     <h1>Scriviamoci</h1>
     <p class="intro">Per collaborazioni, proposte o semplicemente per dire la tua su un libro.</p>
-    <div class="actions">
-      <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="btn outline" href={site.instagramUrl}>Instagram</a>
-    </div>
+    {(site.email || site.instagramUrl) && (
+      <div class="actions">
+        {site.email && <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>}
+        {site.instagramUrl && <a class="btn outline" href={site.instagramUrl}>Instagram</a>}
+      </div>
+    )}
   </section>
 </Layout>
 
