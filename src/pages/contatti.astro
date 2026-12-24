@@ -1,15 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { site } from '../data/site.js';
+import { getSiteSettings } from '../lib/content.js';
+
+const site = await getSiteSettings();
 ---
-<Layout title="Contatti – La Alice Sbagliata">
+<Layout title="Contatti">
   <section class="wrap page narrow">
     <p class="label">Contatti</p>
     <h1>Scriviamoci</h1>
     <p class="intro">Per collaborazioni, proposte o semplicemente per dire la tua su un libro.</p>
     <div class="actions">
       <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="btn outline" href={site.instagram}>Instagram</a>
+      <a class="btn outline" href={site.instagramUrl}>Instagram</a>
     </div>
   </section>
 </Layout>

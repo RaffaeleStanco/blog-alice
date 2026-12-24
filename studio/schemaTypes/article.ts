@@ -1,5 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {photoFields, photoMember} from './blocks'
+import {linkAnnotation, textDecorators} from './text'
 
 export const article = defineType({
   name: 'article',
@@ -90,26 +91,8 @@ export const article = defineType({
           ],
           lists: [{title: 'Elenco puntato', value: 'bullet'}],
           marks: {
-            decorators: [
-              {title: 'Grassetto', value: 'strong'},
-              {title: 'Corsivo', value: 'em'},
-            ],
-            annotations: [
-              defineArrayMember({
-                name: 'link',
-                title: 'Link',
-                type: 'object',
-                fields: [
-                  defineField({
-                    name: 'href',
-                    title: 'Indirizzo del link',
-                    type: 'url',
-                    description: 'Per esempio https://www.esempio.it',
-                    validation: (rule) => rule.required().error('Incolla l’indirizzo del link.'),
-                  }),
-                ],
-              }),
-            ],
+            decorators: textDecorators,
+            annotations: [linkAnnotation],
           },
         }),
         photoMember,

@@ -5,7 +5,7 @@
 ## Progetto
 
 - Blog/portfolio giornalistico di Francesca Stanco, nota come "La Alice Sbagliata".
-- Sito statico in Astro. Il CMS è Sanity, nella cartella `studio/`, creata con il template `clean` (`projectId` e `dataset` sono in `studio/sanity.config.ts`). Il sito legge gli articoli da Sanity **al momento della build**: dopo una pubblicazione va ricompilato.
+- Sito statico in Astro. Il CMS è Sanity, nella cartella `studio/`, creata con il template `clean` (`projectId` e `dataset` sono in `studio/sanity.config.ts`). Il sito legge i contenuti da Sanity **al momento della build**: dopo una pubblicazione va ricompilato.
 - Chi scrive gli articoli non è tecnica: ogni contenuto deve essere gestibile dal pannello Sanity.
 - Chi sviluppa sta anche imparando: a ogni modifica spiega in poche righe cosa hai cambiato e perché.
 
@@ -21,14 +21,15 @@
 - `src/pages/articoli/[slug].astro`: pagina dinamica, ne genera una per ogni articolo con `getStaticPaths()`.
 - `src/components/`: `Header`, `Footer`, `ArticleCard`.
 - `src/components/blocks/`: come si disegnano i blocchi del testo (`BodyImage`, `Gallery`, `Quote`, `Video`).
-- `src/lib/`: `articles.js` (query GROQ, data e tempo di lettura), `video.js` (link YouTube e Vimeo).
+- `src/lib/`: `articles.js` (query GROQ, data e tempo di lettura), `content.js` (le tre schede uniche, con i testi di riserva), `video.js` (link YouTube e Vimeo).
 - `src/layouts/Layout.astro`: struttura comune a tutte le pagine; importa i font e `global.css`.
-- `src/data/`: dati temporanei non ancora in Sanity.
-  - `site.js`: nome, nome d'arte, Instagram, email.
-  - Altri dati provvisori sono scritti dentro `chi-sono.astro` e `portfolio.astro`.
 - `studio/schemaTypes/`: modello dei contenuti di Sanity, registrato in `index.ts`.
   - `article.ts`: il documento `article` (Articolo).
   - `blocks.ts`: blocchi `gallery`, `video`, `quote` e campi comuni delle foto.
+  - `text.ts`: grassetto, corsivo e link, comuni ai testi ricchi.
+  - `siteSettings.ts`, `aboutPage.ts`, `portfolioPage.ts`: le schede uniche "Impostazioni del sito", "Chi sono" e "Portfolio".
+- `studio/singletons.ts`: registra le schede uniche (una sola per tipo, `_id` uguale al nome del tipo).
+- `studio/structure.ts`: ordine del menu del pannello. Un nuovo tipo di documento va aggiunto anche qui, altrimenti non compare.
 - `src/styles/global.css`: variabili CSS, stili di base e classi condivise (`.wrap`, `.page`, `.btn`, `.label`, `.actions`, `.tape`).
 - Gli stili dei componenti e delle pagine stanno nel blocco `<style>` di ogni file `.astro`.
 
@@ -44,6 +45,12 @@
 2. Creare il componente in `src/components/blocks/`: riceve i dati nella proprietà `node`.
 3. Aggiungerlo a `components.type` in `src/pages/articoli/[slug].astro`, con il nome del tipo come chiave.
 4. Se contiene testo da contare nel tempo di lettura, aggiungerlo a `plainText` nella query di `src/lib/articles.js`. Se contiene riferimenti ad altri documenti, espanderli nella stessa query.
+
+### Testi modificabili dal pannello
+
+- Se un campo è vuoto, il sito usa il testo di riserva scritto in `src/lib/content.js`.
+- Per un nuovo campo: aggiungerlo allo schema, poi a `content.js` con il suo testo di riserva, poi alla pagina.
+- Restano fissi nel codice: voci del menu, titoli delle sezioni e le altre frasi di raccordo delle pagine.
 
 ## Design (da non cambiare senza chiedere)
 

@@ -1,10 +1,12 @@
 ---
-import { site } from '../data/site.js';
+import { getSiteSettings } from '../lib/content.js';
+
+const site = await getSiteSettings();
 const year = new Date().getFullYear();
 ---
 <footer>
-  <span>© {year} {site.name} · {site.artName}</span>
-  <a href={site.instagram}>Instagram @la.alice.sbagliata</a>
+  <span>© {year} {site.fullName} · {site.artName}</span>
+  <a href={site.instagramUrl}>{site.instagramLabel}</a>
 </footer>
 
 <style>

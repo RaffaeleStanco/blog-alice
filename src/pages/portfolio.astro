@@ -1,27 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { site } from '../data/site.js';
+import { getPortfolioPage, getSiteSettings } from '../lib/content.js';
 
-const works = [
-  { type: 'Articolo', title: '[Titolo del pezzo]', outlet: '[Testata]', date: '[data]', href: '#' },
-  { type: 'Intervista', title: '[Titolo del pezzo]', outlet: '[Testata]', date: '[data]', href: '#' },
-  { type: 'Approfondimento', title: '[Titolo del pezzo]', outlet: '[Testata]', date: '[data]', href: '#' },
-  { type: 'Articolo', title: '[Titolo del pezzo]', outlet: '[Testata]', date: '[data]', href: '#' },
-];
+const site = await getSiteSettings();
+const portfolio = await getPortfolioPage();
 ---
-<Layout title="Portfolio – La Alice Sbagliata">
+<Layout title="Portfolio">
   <section class="wrap page narrow">
     <p class="label">Portfolio</p>
     <h1>Articoli scelti</h1>
-    <p class="intro">Una selezione dei lavori più rappresentativi: testi, interviste e approfondimenti, ciascuno con testata, data e link alla versione completa.</p>
-    <a class="btn" href="#">Scarica il CV (PDF)</a>
+    <p class="intro">{portfolio.intro}</p>
+    {portfolio.cvUrl && <a class="btn" href={portfolio.cvUrl}>Scarica il CV (PDF)</a>}
 
     <div class="list">
-      {works.map((w) => (
+      {portfolio.works.map((w) => (
         <div class="row">
           <div>
             <span class="type">{w.type}</span>
-            <a class="title" href={w.href}>{w.title}</a>
+            {w.url ? <a class="title" href={w.url}>{w.title}</a> : <span class="title">{w.title}</span>}
           </div>
           <span class="meta">{w.outlet} · {w.date}</span>
         </div>

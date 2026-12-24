@@ -1,5 +1,7 @@
 ---
-import { site } from '../data/site.js';
+import { getSiteSettings } from '../lib/content.js';
+
+const site = await getSiteSettings();
 const links = [
   { href: '/', label: 'Home' },
   { href: '/articoli', label: 'Articoli' },
@@ -11,7 +13,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header>
   <a class="brand" href="/">
-    <span class="name">{site.name}</span>
+    <span class="name">{site.fullName}</span>
     <span class="art">{site.artName}</span>
   </a>
   <nav>

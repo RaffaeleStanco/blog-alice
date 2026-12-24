@@ -21,7 +21,7 @@ function readingMinutes(texts) {
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
-function formatDate(isoDate) {
+export function formatDate(isoDate) {
   return new Date(isoDate).toLocaleDateString('it-IT', {
     day: 'numeric',
     month: 'long',

@@ -25,7 +25,7 @@ const components = {
   type: { image: BodyImage, gallery: Gallery, quote: Quote, video: Video },
 };
 ---
-<Layout title={`${article.title} – La Alice Sbagliata`} description={article.excerpt}>
+<Layout title={article.title} description={article.excerpt}>
   <article class="wrap page">
     <a class="back" href="/articoli">← Tutti gli articoli</a>
     <p class="cat"><span class="tag">{article.category}</span></p>
