@@ -1,4 +1,4 @@
-import { sanityClient } from 'sanity:client';
+import { sanityClient } from './sanity.js';
 
 // Unica query del sito: tutti gli articoli pubblicati, dal più recente.
 // "plainText" serve solo a calcolare il tempo di lettura.

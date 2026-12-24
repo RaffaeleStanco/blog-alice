@@ -1,4 +1,4 @@
-import { sanityClient } from 'sanity:client';
+import { sanityClient } from './sanity.js';
 import { formatDate } from './articles.js';
 
 // Contenuti delle tre schede uniche di Sanity.

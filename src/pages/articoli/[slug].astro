@@ -1,6 +1,6 @@
 ---
 import { PortableText } from '@portabletext/astro';
-import { SanityImage } from '@sanity/astro/image';
+import SanityImage from '../../components/SanityImage.astro';
 import BodyImage from '../../components/blocks/BodyImage.astro';
 import Gallery from '../../components/blocks/Gallery.astro';
 import Quote from '../../components/blocks/Quote.astro';
@@ -19,13 +19,30 @@ export async function getStaticPaths() {
 const { article, others } = Astro.props;
 const { coverImage } = article;
 
+// Testo alternativo di ripiego per le foto senza descrizione
+const withAlt = (photo, fallback) => ({ ...photo, alt: photo.alt?.trim() || fallback });
+const body = (article.body ?? []).map((block) => {
+  if (block._type === 'image') return withAlt(block, `Immagine dall’articolo «${article.title}»`);
+  if (block._type === 'gallery') {
+    const photos = (block.photos ?? []).map((photo, i) => withAlt(photo, `Foto ${i + 1} dall’articolo «${article.title}»`));
+    return { ...block, photos };
+  }
+  return block;
+});
+
 // Come disegnare i blocchi speciali: la chiave è il nome del tipo in Sanity.
 // Paragrafi, titoletti, elenchi, grassetto, corsivo e link sono già gestiti da PortableText.
 const components = {
   type: { image: BodyImage, gallery: Gallery, quote: Quote, video: Video },
 };
 ---
-<Layout title={article.title} description={article.excerpt}>
+<Layout
+  title={article.title}
+  description={article.excerpt}
+  image={coverImage && { ...coverImage, fallbackAlt: article.title }}
+  type="article"
+  publishedAt={article.publishedAt}
+>
   <article class="wrap page">
     <a class="back" href="/articoli">← Tutti gli articoli</a>
     <p class="cat"><span class="tag">{article.category}</span></p>
@@ -37,7 +54,7 @@ const components = {
         <SanityImage
           class="cover-img"
           src={coverImage}
-          alt={coverImage.alt ?? ''}
+          alt={coverImage.alt?.trim() || article.title}
           width={1632}
           widths={[480, 816, 1200, 1632]}
           sizes="(min-width: 880px) 816px, 100vw"
@@ -57,7 +74,7 @@ const components = {
     )}
 
     <div class="content">
-      <PortableText value={article.body ?? []} components={components} />
+      <PortableText value={body} components={components} />
     </div>
 
     {others.length > 0 && (

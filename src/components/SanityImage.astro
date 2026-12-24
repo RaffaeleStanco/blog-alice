@@ -1,0 +1,6 @@
+---
+import { imageAttributes } from '../lib/image.js';
+
+const { src, width, widths, alt, loading = 'lazy', ...rest } = Astro.props;
+---
+<img {...imageAttributes(src, width, widths)} alt={alt} loading={loading} decoding="async" {...rest} />

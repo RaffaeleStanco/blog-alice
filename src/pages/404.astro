@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Pagina non trovata" description="La pagina che cerchi non esiste o è stata spostata." noindex>
+  <section class="wrap page narrow">
+    <p class="label">Errore 404</p>
+    <h1>Pagina non trovata</h1>
+    <p class="intro">La pagina che cerchi non esiste o è stata spostata. Puoi ripartire da qui.</p>
+    <div class="actions">
+      <a class="btn" href="/">Torna alla home</a>
+      <a class="btn outline" href="/articoli">Leggi gli articoli</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .narrow { max-width: 880px; }
+  h1 { margin: 0 0 16px; font-size: clamp(34px, 9vw, 48px); }
+  .intro { margin: 0 0 28px; max-width: 560px; }
+</style>

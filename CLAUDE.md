@@ -19,9 +19,9 @@
 
 - `src/pages/`: `index`, `chi-sono`, `portfolio`, `contatti`, `articoli/index` (elenco articoli).
 - `src/pages/articoli/[slug].astro`: pagina dinamica, ne genera una per ogni articolo con `getStaticPaths()`.
-- `src/components/`: `Header`, `Footer`, `ArticleCard`.
+- `src/components/`: `Header`, `Footer`, `ArticleCard`, `SanityImage`, `Seo`.
 - `src/components/blocks/`: come si disegnano i blocchi del testo (`BodyImage`, `Gallery`, `Quote`, `Video`).
-- `src/lib/`: `articles.js` (query GROQ, data e tempo di lettura), `content.js` (le tre schede uniche, con i testi di riserva), `video.js` (link YouTube e Vimeo).
+- `src/lib/`: `articles.js` (query GROQ, data e tempo di lettura), `content.js` (le tre schede uniche, con i testi di riserva), `video.js` (link YouTube e Vimeo), `sanity.js` (client), `image.js` (foto e anteprime social).
 - `src/layouts/Layout.astro`: struttura comune a tutte le pagine; importa i font e `global.css`.
 - `studio/schemaTypes/`: modello dei contenuti di Sanity, registrato in `index.ts`.
   - `article.ts`: il documento `article` (Articolo).
@@ -35,9 +35,10 @@
 
 ## Collegamento a Sanity
 
-- Configurazione in `astro.config.mjs` (integrazione `@sanity/astro`): `projectId`, `dataset`, `apiVersion`, `perspective: 'published'`, `useCdn: false`.
+- Configurazione in `src/lib/sanity.js`: `@sanity/client` con `projectId`, `dataset`, `apiVersion`, `perspective: 'published'`, `useCdn: false`.
+- Non si usa `@sanity/astro`: portava con sé `sanity` e React (centinaia di pacchetti) che a un sito statico non servono. Non reinstallarlo senza motivo.
 - Il dataset è pubblico in lettura: niente token né file `.env`. Se sembra servire un token, chiedere prima.
-- Immagini: `<SanityImage>` da `@sanity/astro/image`, sempre con `alt`, `widths` e `sizes`.
+- Immagini: `src/components/SanityImage.astro` (calcoli in `src/lib/image.js`), sempre con `alt`, `width`, `widths` e `sizes`.
 
 ### Aggiungere un nuovo tipo di blocco al testo
 
@@ -54,10 +55,19 @@
 
 ## Pubblicazione
 
+- Sito online: https://blog-alice.raffy04-rs.workers.dev. **Ogni push su `main` viene compilato e pubblicato.**
 - Cloudflare Workers con soli file statici (nessun codice Worker), costruito da Workers Builds a partire da GitHub.
 - Configurazione: `wrangler.jsonc` (nome `blog-alice`, da non cambiare: deve coincidere con il pannello di Cloudflare; file in `dist/`) e `.node-version` (Node usato dalla build).
 - Nel pannello: build `npm run build`, deploy `npx wrangler deploy`, cartella radice del repository.
 - La build online parte solo dalla radice (le dipendenze di `studio/` non vengono installate) e **legge gli articoli e le schede da Sanity**: dopo una pubblicazione serve una nuova build perché il sito cambi.
+
+## Anteprime, ricerca e accessibilità
+
+- Il dominio si cambia in un solo punto: `site` in `astro.config.mjs` (canonici, Open Graph, sitemap, `robots.txt`).
+- Ogni pagina passa a `Layout` `title` e `description`; gli articoli anche `image`, `type` e `publishedAt`. I meta sono in `Seo.astro`.
+- Immagine di anteprima: copertina dell'articolo, altrimenti la foto di "Chi sono", altrimenti `public/og.png` (fissa: contiene il nome d'arte, va rifatta se cambia).
+- `src/pages/404.astro` è usata da Cloudflare grazie a `not_found_handling` in `wrangler.jsonc`.
+- Le foto informative hanno sempre un `alt`: se manca in Sanity, il codice usa un ripiego (titolo dell'articolo o nome).
 
 ## Design (da non cambiare senza chiedere)
 

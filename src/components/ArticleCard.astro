@@ -1,5 +1,5 @@
 ---
-import { SanityImage } from '@sanity/astro/image';
+import SanityImage from './SanityImage.astro';
 
 const { title, category, excerpt, meta, href, instagramUrl, coverImage, eager = false } = Astro.props;
 ---
@@ -8,7 +8,7 @@ const { title, category, excerpt, meta, href, instagramUrl, coverImage, eager = 
     <SanityImage
       class="cover"
       src={coverImage}
-      alt={coverImage.alt ?? ''}
+      alt={coverImage.alt?.trim() || title}
       width={1080}
       widths={[360, 540, 720, 1080]}
       sizes="(min-width: 1120px) 340px, (min-width: 680px) 50vw, 100vw"

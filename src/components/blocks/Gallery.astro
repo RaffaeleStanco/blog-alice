@@ -1,5 +1,5 @@
 ---
-import { SanityImage } from '@sanity/astro/image';
+import SanityImage from '../SanityImage.astro';
 
 const { node } = Astro.props;
 const photos = (node.photos ?? []).filter((photo) => photo.asset);

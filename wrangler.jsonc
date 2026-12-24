@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-24",
   // Sito solo statico: Cloudflare serve i file di dist/, senza codice Worker
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Per gli indirizzi inesistenti serve dist/404.html, con stato 404
+    "not_found_handling": "404-page"
   }
 }

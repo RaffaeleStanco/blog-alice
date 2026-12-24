@@ -1,5 +1,7 @@
 # build output
 dist/
+# cartella locale di Wrangler (Cloudflare)
+.wrangler/
 # generated types
 .astro/
 

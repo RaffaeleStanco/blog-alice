@@ -1,21 +1,11 @@
 // @ts-check
-import sanity, { sanityImageService } from '@sanity/astro';
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  // Le foto di Sanity vengono ridimensionate e convertite dalla CDN di Sanity
-  image: { service: sanityImageService() },
-  integrations: [
-    sanity({
-      // Stessi valori di studio/sanity.config.ts (non sono segreti)
-      projectId: '9y8mirxg',
-      dataset: 'production',
-      apiVersion: '2026-03-01',
-      // Sito statico: alla build servono i dati aggiornati, non quelli in cache
-      useCdn: false,
-      // Mai le bozze
-      perspective: 'published',
-    }),
-  ],
+  // Indirizzo del sito: è l'unico punto da cambiare con un nuovo dominio
+  // (da qui derivano URL canonici, anteprime, sitemap e robots.txt)
+  site: 'https://blog-alice.raffy04-rs.workers.dev',
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
 });

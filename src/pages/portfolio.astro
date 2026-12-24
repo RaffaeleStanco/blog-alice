@@ -5,7 +5,7 @@ import { getPortfolioPage, getSiteSettings } from '../lib/content.js';
 const site = await getSiteSettings();
 const portfolio = await getPortfolioPage();
 ---
-<Layout title="Portfolio">
+<Layout title="Portfolio" description={portfolio.intro}>
   <section class="wrap page narrow">
     <p class="label">Portfolio</p>
     <h1>Articoli scelti</h1>
