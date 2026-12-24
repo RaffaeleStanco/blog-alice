@@ -1,0 +1,24 @@
+---
+import { SanityImage } from '@sanity/astro/image';
+
+const { node } = Astro.props;
+---
+{node.asset && (
+  <figure>
+    <SanityImage
+      class="photo"
+      src={node}
+      alt={node.alt ?? ''}
+      width={1632}
+      widths={[480, 816, 1200, 1632]}
+      sizes="(min-width: 880px) 816px, 100vw"
+    />
+    {node.caption && <figcaption>{node.caption}</figcaption>}
+  </figure>
+)}
+
+<style>
+  figure { margin: 0 0 44px; }
+  .photo { display: block; width: 100%; height: auto; border-radius: 4px; }
+  figcaption { margin-top: 8px; font-size: 14px; font-style: italic; }
+</style>

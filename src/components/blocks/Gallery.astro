@@ -1,0 +1,28 @@
+---
+import { SanityImage } from '@sanity/astro/image';
+
+const { node } = Astro.props;
+const photos = (node.photos ?? []).filter((photo) => photo.asset);
+---
+<div class="gallery">
+  {photos.map((photo) => (
+    <figure>
+      <SanityImage
+        class="photo"
+        src={photo}
+        alt={photo.alt ?? ''}
+        width={1200}
+        widths={[400, 600, 800, 1200]}
+        sizes="(min-width: 880px) 400px, (min-width: 560px) 50vw, 100vw"
+      />
+      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+    </figure>
+  ))}
+</div>
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 44px; }
+  figure { margin: 0; }
+  .photo { display: block; width: 100%; height: 260px; object-fit: cover; border-radius: 4px; }
+  figcaption { margin-top: 8px; font-size: 14px; font-style: italic; }
+</style>

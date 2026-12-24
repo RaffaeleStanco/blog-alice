@@ -1,76 +1,73 @@
 ---
+import { PortableText } from '@portabletext/astro';
+import { SanityImage } from '@sanity/astro/image';
+import BodyImage from '../../components/blocks/BodyImage.astro';
+import Gallery from '../../components/blocks/Gallery.astro';
+import Quote from '../../components/blocks/Quote.astro';
+import Video from '../../components/blocks/Video.astro';
 import Layout from '../../layouts/Layout.astro';
-import { articles } from '../../data/articles.js';
+import { getArticles } from '../../lib/articles.js';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const articles = await getArticles();
   return articles.map((article) => ({
     params: { slug: article.slug },
-    props: { article },
+    props: { article, others: articles.filter((a) => a.slug !== article.slug).slice(0, 2) },
   }));
 }
 
-const { article } = Astro.props;
-const others = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
-const dateLabel = new Date(article.date).toLocaleDateString('it-IT', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
+const { article, others } = Astro.props;
+const { coverImage } = article;
+
+// Come disegnare i blocchi speciali: la chiave è il nome del tipo in Sanity.
+// Paragrafi, titoletti, elenchi, grassetto, corsivo e link sono già gestiti da PortableText.
+const components = {
+  type: { image: BodyImage, gallery: Gallery, quote: Quote, video: Video },
+};
 ---
 <Layout title={`${article.title} – La Alice Sbagliata`} description={article.excerpt}>
   <article class="wrap page">
     <a class="back" href="/articoli">← Tutti gli articoli</a>
     <p class="cat"><span class="tag">{article.category}</span></p>
     <h1>{article.title}</h1>
-    <p class="meta">{dateLabel} · {article.meta}</p>
+    <p class="meta">{article.meta}</p>
 
-    <figure class="cover">
-      <div class="ph" style={`background:${article.color}; height:420px`}>Foto di copertina</div>
-      <figcaption>{article.coverCaption}</figcaption>
-    </figure>
+    {coverImage?.asset && (
+      <figure class="cover">
+        <SanityImage
+          class="cover-img"
+          src={coverImage}
+          alt={coverImage.alt ?? ''}
+          width={1632}
+          widths={[480, 816, 1200, 1632]}
+          sizes="(min-width: 880px) 816px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        {coverImage.caption && <figcaption>{coverImage.caption}</figcaption>}
+      </figure>
+    )}
 
-    {article.instagram && (
+    {article.instagramUrl && (
       <div class="ig-box">
         <div class="tape" style="top:-14px;left:28px;transform:rotate(-6deg)"></div>
         <p>Questo articolo approfondisce un post pubblicato su Instagram.</p>
-        <a class="btn" href={article.instagram}>Vedi il post su Instagram</a>
+        <a class="btn" href={article.instagramUrl}>Vedi il post su Instagram</a>
       </div>
     )}
 
     <div class="content">
-      {article.body.map((b) =>
-        b.type === 'p' ? (
-          <p>{b.text}</p>
-        ) : b.type === 'h2' ? (
-          <h2>{b.text}</h2>
-        ) : b.type === 'quote' ? (
-          <blockquote>
-            <div class="tape" style="top:-14px;right:28px;transform:rotate(5deg)"></div>
-            <p class="q">{b.text}</p>
-            <p class="by">— {b.author}</p>
-          </blockquote>
-        ) : b.type === 'gallery' ? (
-          <div class="gallery">
-            {(b.items ?? []).map((i) => (
-              <figure>
-                <div class="ph" style={`background:${i.color}; height:260px`}>Foto</div>
-                <figcaption>{i.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        ) : b.type === 'video' ? (
-          <figure class="video">
-            <div class="ph dark">Video incorporato</div>
-            <figcaption>{b.caption}</figcaption>
-          </figure>
-        ) : null
-      )}
+      <PortableText value={article.body ?? []} components={components} />
     </div>
 
-    <h2 class="more-title">Continua a leggere</h2>
-    <div class="more">
-      {others.map((o) => <a href={o.href}>{o.title}</a>)}
-    </div>
+    {others.length > 0 && (
+      <>
+        <h2 class="more-title">Continua a leggere</h2>
+        <div class="more">
+          {others.map((o) => <a href={o.href}>{o.title}</a>)}
+        </div>
+      </>
+    )}
   </article>
 </Layout>
 
@@ -82,23 +79,19 @@ const dateLabel = new Date(article.date).toLocaleDateString('it-IT', {
   h1 { margin: 0 0 14px; font-size: clamp(32px, 8.5vw, 46px); line-height: 1.15; }
   .meta { margin: 0 0 32px; font-size: 15px; }
 
-  .ph { display: flex; align-items: center; justify-content: center; font-size: 15px; border-radius: 4px; }
-  .ph.dark { background: var(--ink); color: var(--paper); height: 440px; }
   figure { margin: 0; }
   figcaption { margin-top: 8px; font-size: 14px; font-style: italic; }
   .cover { margin-bottom: 40px; }
+  .cover-img { display: block; width: 100%; height: 420px; object-fit: cover; border-radius: 4px; }
 
   .ig-box { position: relative; background: var(--parchment); padding: 36px 32px 28px; border-radius: 4px; transform: rotate(-0.8deg); box-shadow: 0 10px 24px rgba(74, 46, 16, 0.2); margin-bottom: 44px; }
   .ig-box p { margin: 0 0 16px; line-height: 1.5; }
 
   .content { margin-bottom: 48px; }
-  .content p { margin: 0 0 24px; max-width: 680px; }
-  .content h2 { margin: 40px 0 16px; font-size: 30px; max-width: 680px; }
-  blockquote { position: relative; background: var(--parchment); padding: 36px 32px 28px; border-radius: 4px; margin: 16px 0 44px; box-shadow: 0 10px 24px rgba(74, 46, 16, 0.2); }
-  blockquote .q { margin: 0 0 12px; font-family: var(--font-title); font-style: italic; font-size: 26px; line-height: 1.35; max-width: none; }
-  blockquote .by { margin: 0; text-align: right; font-size: 16px; max-width: none; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 44px; }
-  .video { margin-bottom: 44px; }
+  /* Gli elementi di PortableText nascono in un altro componente: serve :global().
+     Il ">" evita di toccare quelli dentro citazioni, foto e gallerie. */
+  .content > :global(p), .content > :global(ul) { margin: 0 0 24px; max-width: 680px; }
+  .content > :global(h2) { margin: 40px 0 16px; font-size: 30px; max-width: 680px; }
 
   .more-title { margin: 0 0 16px; font-size: 30px; }
   .more { display: flex; flex-direction: column; gap: 8px; font-size: 20px; }

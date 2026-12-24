@@ -1,15 +1,21 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import { articles } from '../../data/articles.js';
+import { getArticles } from '../../lib/articles.js';
+
+const articles = await getArticles();
 ---
 <Layout title="Articoli – La Alice Sbagliata">
   <section class="wrap page">
     <p class="label">Articoli</p>
     <h1>Tutti gli articoli</h1>
-    <div class="grid">
-      {articles.map((a) => <ArticleCard {...a} />)}
-    </div>
+    {articles.length > 0 ? (
+      <div class="grid">
+        {articles.map((a, i) => <ArticleCard {...a} eager={i === 0} />)}
+      </div>
+    ) : (
+      <p>I primi articoli sono in arrivo: torna a trovarci presto.</p>
+    )}
   </section>
 </Layout>
 

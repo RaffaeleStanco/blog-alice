@@ -1,0 +1,29 @@
+---
+import { videoEmbedUrl } from '../../lib/video.js';
+
+const { node } = Astro.props;
+const embed = videoEmbedUrl(node.url);
+---
+{embed ? (
+  <figure>
+    <iframe
+      src={embed}
+      title={node.caption || 'Video'}
+      loading="lazy"
+      allow="fullscreen; encrypted-media; picture-in-picture"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+    {node.caption && <figcaption>{node.caption}</figcaption>}
+  </figure>
+) : node.url ? (
+  <p><a href={node.url}>{node.caption || 'Guarda il video'}</a></p>
+) : null}
+
+<style>
+  figure { margin: 0 0 44px; }
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 4px; background: var(--ink); }
+  figcaption { margin-top: 8px; font-size: 14px; font-style: italic; }
+  p { margin: 0 0 24px; }
+  p a { display: inline-block; padding: 9px 0; }
+</style>

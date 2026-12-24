@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import { articles } from '../data/articles.js';
+import { getArticles } from '../lib/articles.js';
+
+const latest = (await getArticles()).slice(0, 3);
 ---
 <Layout title="Home – La Alice Sbagliata">
   <section class="hero wrap">
@@ -26,9 +28,13 @@ import { articles } from '../data/articles.js';
       <h2>Ultimi articoli</h2>
       <a href="/articoli">Vedi tutti gli articoli</a>
     </div>
-    <div class="grid">
-      {articles.map((a) => <ArticleCard {...a} />)}
-    </div>
+    {latest.length > 0 ? (
+      <div class="grid">
+        {latest.map((a) => <ArticleCard {...a} />)}
+      </div>
+    ) : (
+      <p>I primi articoli sono in arrivo: torna a trovarci presto.</p>
+    )}
   </section>
 
   <section class="portfolio">

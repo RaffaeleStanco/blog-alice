@@ -5,7 +5,7 @@
 ## Progetto
 
 - Blog/portfolio giornalistico di Francesca Stanco, nota come "La Alice Sbagliata".
-- Sito statico in Astro. Il CMS è Sanity, nella cartella `studio/`, creata con il template `clean` (`projectId` e `dataset` sono in `studio/sanity.config.ts`). Il sito non è ancora collegato: usa i dati in `src/data/`.
+- Sito statico in Astro. Il CMS è Sanity, nella cartella `studio/`, creata con il template `clean` (`projectId` e `dataset` sono in `studio/sanity.config.ts`). Il sito legge gli articoli da Sanity **al momento della build**: dopo una pubblicazione va ricompilato.
 - Chi scrive gli articoli non è tecnica: ogni contenuto deve essere gestibile dal pannello Sanity.
 - Chi sviluppa sta anche imparando: a ogni modifica spiega in poche righe cosa hai cambiato e perché.
 
@@ -20,9 +20,10 @@
 - `src/pages/`: `index`, `chi-sono`, `portfolio`, `contatti`, `articoli/index` (elenco articoli).
 - `src/pages/articoli/[slug].astro`: pagina dinamica, ne genera una per ogni articolo con `getStaticPaths()`.
 - `src/components/`: `Header`, `Footer`, `ArticleCard`.
+- `src/components/blocks/`: come si disegnano i blocchi del testo (`BodyImage`, `Gallery`, `Quote`, `Video`).
+- `src/lib/`: `articles.js` (query GROQ, data e tempo di lettura), `video.js` (link YouTube e Vimeo).
 - `src/layouts/Layout.astro`: struttura comune a tutte le pagine; importa i font e `global.css`.
-- `src/data/`: dati temporanei, da sostituire con Sanity.
-  - `articles.js`: articoli di esempio, con il corpo a blocchi (`p`, `h2`, `quote`, `gallery`, `video`).
+- `src/data/`: dati temporanei non ancora in Sanity.
   - `site.js`: nome, nome d'arte, Instagram, email.
   - Altri dati provvisori sono scritti dentro `chi-sono.astro` e `portfolio.astro`.
 - `studio/schemaTypes/`: modello dei contenuti di Sanity, registrato in `index.ts`.
@@ -30,6 +31,19 @@
   - `blocks.ts`: blocchi `gallery`, `video`, `quote` e campi comuni delle foto.
 - `src/styles/global.css`: variabili CSS, stili di base e classi condivise (`.wrap`, `.page`, `.btn`, `.label`, `.actions`, `.tape`).
 - Gli stili dei componenti e delle pagine stanno nel blocco `<style>` di ogni file `.astro`.
+
+## Collegamento a Sanity
+
+- Configurazione in `astro.config.mjs` (integrazione `@sanity/astro`): `projectId`, `dataset`, `apiVersion`, `perspective: 'published'`, `useCdn: false`.
+- Il dataset è pubblico in lettura: niente token né file `.env`. Se sembra servire un token, chiedere prima.
+- Immagini: `<SanityImage>` da `@sanity/astro/image`, sempre con `alt`, `widths` e `sizes`.
+
+### Aggiungere un nuovo tipo di blocco al testo
+
+1. Definire il tipo in `studio/schemaTypes/blocks.ts`, registrarlo in `index.ts` e aggiungerlo a `body` in `article.ts` (avvisare prima: vedi Regole).
+2. Creare il componente in `src/components/blocks/`: riceve i dati nella proprietà `node`.
+3. Aggiungerlo a `components.type` in `src/pages/articoli/[slug].astro`, con il nome del tipo come chiave.
+4. Se contiene testo da contare nel tempo di lettura, aggiungerlo a `plainText` nella query di `src/lib/articles.js`. Se contiene riferimenti ad altri documenti, espanderli nella stessa query.
 
 ## Design (da non cambiare senza chiedere)
 
