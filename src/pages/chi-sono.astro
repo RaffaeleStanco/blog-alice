@@ -33,12 +33,6 @@ const about = await getAboutPage();
           <PortableText value={about.bio} />
         </div>
       )}
-      {(site.email || site.instagramUrl) && (
-        <div class="actions">
-          {site.email && <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>}
-          {site.instagramUrl && <a class="btn outline" href={site.instagramUrl}>Instagram</a>}
-        </div>
-      )}
     </div>
   </section>
 
@@ -70,14 +64,21 @@ const about = await getAboutPage();
     </section>
   )}
 
-  {site.email && (
+  {(site.email || site.instagramUrl) && (
     <section class="contact">
       <div class="wrap inner">
         <div>
           <h2>Contatti</h2>
-          <p>Per collaborazioni e proposte: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+          {site.email ? (
+            <p>Per collaborazioni e proposte: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+          ) : (
+            <p>Per collaborazioni e proposte puoi scrivermi su Instagram.</p>
+          )}
         </div>
-        <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>
+        <div class="actions">
+          {site.email && <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>}
+          {site.instagramUrl && <a class="btn outline" href={site.instagramUrl}>Instagram</a>}
+        </div>
       </div>
     </section>
   )}
@@ -91,9 +92,12 @@ const about = await getAboutPage();
   h1 { margin: 0 0 8px; font-size: clamp(34px, 9vw, 48px); }
   .art { margin: 0 0 20px; font-style: italic; }
   .lead { margin: 0 0 20px; font-family: var(--font-title); font-size: 24px; line-height: 1.4; }
-  .bio { margin: 0 0 28px; }
+  .bio { margin: 0; }
   .bio :global(p) { margin: 0 0 16px; }
   .bio :global(p:last-child) { margin-bottom: 0; }
+
+  /* L'ultimo elemento in alto non aggiunge spazio, qualunque campo sia compilato */
+  .hero > div > :last-child { margin-bottom: 0; }
 
   .block { padding-top: 32px; padding-bottom: 40px; }
   .block h2 { margin: 0 0 24px; font-size: 32px; }
