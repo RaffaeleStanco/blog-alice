@@ -11,8 +11,6 @@ const text = (value) => value?.trim() || null;
 export async function getSiteSettings() {
   const data = (await sanityClient.fetch('*[_id == "siteSettings"][0]')) ?? {};
   const instagramUrl = text(data.instagramUrl);
-  // Il nome del profilo è l'ultima parte del link
-  const handle = instagramUrl && new URL(instagramUrl).pathname.split('/').filter(Boolean)[0];
   return {
     fullName: text(data.fullName) ?? 'Francesca Stanco',
     artName: text(data.artName) ?? 'La Alice Sbagliata',
@@ -22,7 +20,6 @@ export async function getSiteSettings() {
     quoteAuthor: text(data.quoteAuthor),
     email: text(data.email),
     instagramUrl,
-    instagramLabel: handle ? `Instagram @${handle}` : 'Instagram',
   };
 }
 

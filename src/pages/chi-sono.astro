@@ -64,24 +64,6 @@ const about = await getAboutPage();
     </section>
   )}
 
-  {(site.email || site.instagramUrl) && (
-    <section class="contact">
-      <div class="wrap inner">
-        <div>
-          <h2>Contatti</h2>
-          {site.email ? (
-            <p>Per collaborazioni e proposte: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-          ) : (
-            <p>Per collaborazioni e proposte puoi scrivermi su Instagram.</p>
-          )}
-        </div>
-        <div class="actions">
-          {site.email && <a class="btn" href={`mailto:${site.email}`}>Scrivimi</a>}
-          {site.instagramUrl && <a class="btn outline" href={site.instagramUrl}>Instagram</a>}
-        </div>
-      </div>
-    </section>
-  )}
 </Layout>
 
 <style>
@@ -110,8 +92,6 @@ const about = await getAboutPage();
   .row { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid #D9B77E; }
   .year { min-width: 110px; font-weight: 600; }
 
-  .contact { background: var(--parchment); padding: 48px 0; margin-top: 24px; }
-  .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-  .inner h2 { margin: 0 0 6px; font-size: 28px; }
-  .inner p { margin: 0; }
+  /* In fondo alla pagina lo stesso respiro delle altre */
+  section:last-of-type { padding-bottom: 72px; }
 </style>

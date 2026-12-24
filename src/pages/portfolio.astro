@@ -28,10 +28,10 @@ const portfolio = await getPortfolioPage();
       <p class="empty">I lavori sono in arrivo: torna a trovarci presto.</p>
     )}
 
-    {site.email && (
+    {(site.email || site.instagramUrl) && (
       <>
         <h2>Collaborazioni</h2>
-        <p class="intro">Disponibile per collaborazioni editoriali e nuovi progetti: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="intro">Disponibile per collaborazioni editoriali e nuovi progetti. <a class="contact-link" href="/contatti">Contattami</a></p>
       </>
     )}
   </section>
@@ -43,6 +43,8 @@ const portfolio = await getPortfolioPage();
   .intro { margin: 0 0 28px; max-width: 640px; }
   .list { margin: 48px 0 56px; border-top: 1px solid #D9B77E; }
   .empty { margin: 48px 0 56px; }
+  /* Area di tocco di almeno 44px senza spostare il testo */
+  .contact-link { padding: 12px 0; }
   .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 22px 0; border-bottom: 1px solid #D9B77E; }
   .type { display: block; font-size: 14px; color: #8A4E08; }
   .title { font-family: var(--font-title); font-size: 24px; font-weight: 600; color: var(--ink); }
