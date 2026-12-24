@@ -11,8 +11,8 @@ const site = await getSiteSettings();
     <p class="intro">Per collaborazioni, proposte o semplicemente per dire la tua su un libro.</p>
     {(site.email || site.instagramUrl) && (
       <div class="actions">
-        {site.email && <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>}
-        {site.instagramUrl && <a class="btn outline" href={site.instagramUrl}>Instagram</a>}
+        {site.email && <a class="btn" href={`mailto:${site.email}`}>Mandami una mail</a>}
+        {site.instagramUrl && <a class="btn outline" href={site.instagramUrl}>Visita il mio profilo Instagram</a>}
       </div>
     )}
   </section>
