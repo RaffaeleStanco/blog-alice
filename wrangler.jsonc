@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Deve coincidere con il nome del Worker nel pannello di Cloudflare
+  "name": "blog-alice",
+  "compatibility_date": "2026-12-24",
+  // Sito solo statico: Cloudflare serve i file di dist/, senza codice Worker
+  "assets": {
+    "directory": "./dist"
+  }
+}

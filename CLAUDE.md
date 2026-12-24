@@ -52,6 +52,13 @@
 - Per un nuovo campo: aggiungerlo allo schema, poi a `content.js` con il suo testo di riserva, poi alla pagina.
 - Restano fissi nel codice: voci del menu, titoli delle sezioni e le altre frasi di raccordo delle pagine.
 
+## Pubblicazione
+
+- Cloudflare Workers con soli file statici (nessun codice Worker), costruito da Workers Builds a partire da GitHub.
+- Configurazione: `wrangler.jsonc` (nome `blog-alice`, da non cambiare: deve coincidere con il pannello di Cloudflare; file in `dist/`) e `.node-version` (Node usato dalla build).
+- Nel pannello: build `npm run build`, deploy `npx wrangler deploy`, cartella radice del repository.
+- La build online parte solo dalla radice (le dipendenze di `studio/` non vengono installate) e **legge gli articoli e le schede da Sanity**: dopo una pubblicazione serve una nuova build perché il sito cambi.
+
 ## Design (da non cambiare senza chiedere)
 
 - Colori, usa sempre le variabili:
